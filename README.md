@@ -38,9 +38,6 @@ python -m pip freeze | Set-Content -Encoding utf8 requirements-lock.txt
 - reports/stage01_*.csv — статистические таблицы.
 - reports/figures/stage01/ — пять пронумерованных рисунков.
 
-Открыть отчёт в VS Code: открыть reports/stage01.md и нажать Ctrl+Shift+V.
-notebooks/01_eda.ipynb — дополнительный способ запустить этап и посмотреть рисунки.
-
 Основная метрика: Average Precision (AP). До любого обучения фиксируем минимальный
 порог AP > доли отказов в тестовой выборке, то есть результат должен превосходить
 постоянный прогноз без информации. Фактическое число фиксируется в manifest на этапе 1,
