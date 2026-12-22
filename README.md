@@ -1,26 +1,22 @@
-# РГР: сравнительная диагностика производственных линий
+# Сравнительная диагностика производственных линий
 
-**Вариант 8.** Бинарная классификация состояния оборудования: 0 — норма, 1 — отказ.
-Цель: обучить и сопоставить решения на AI4I 2020, сравнить показатели диагностики
-в группах L/M/H, затем развернуть сервис. Группы Type — варианты качества продукции,
-не физические линии. Это ограничение синтетического набора; SECOM не используется.
+Расчётно-графическая работа по дисциплине «Основы программирования систем искусственного интеллекта на языке Python».
 
-Источник: [UCI AI4I 2020](https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset).
-Лицензия CC BY 4.0, DOI 10.24432/C5HS5C.
+Цель проекта — классификация состояния оборудования (норма или отказ) по технологическим параметрам и сравнение качества диагностики для различных групп продукции L, M и H на основе набора данных AI4I 2020 (https://archive.ics.uci.edu/static/public/601/ai4i+2020+predictive+maintenance+dataset.zip)
 
-## Этап 1 — подготовка данных
+## Запуск
 
-Из корня проекта в PowerShell (Windows, Python 3.11):
+Требуется Python 3.11. 
+
+Из корневой папки проекта выполните команды (Windows, PowerShell):
 
 ```powershell
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pip check
-python -m src.stage01
-python -m pip freeze | Set-Content -Encoding utf8 requirements-lock.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m src.stage01
 ```
 
+<<<<<<< HEAD
 Если окружение Python 3.11 уже создано, активируйте его вместо повторного создания.
 Если PowerShell блокирует активацию, можно запускать напрямую:
 ` .\.venv\Scripts\python.exe -m src.stage01 `.
@@ -73,3 +69,6 @@ git commit -m "stage 01: prepare AI4I data and exploratory analysis"
 
 Часть кода первого этапа подготовлена с помощью ChatGPT. В итоговой записке
 следует отметить это и самостоятельно проверить и уметь объяснить весь код.
+=======
+Результаты подготовки и разведочного анализа сохраняются в папках `data/` и `reports/`.
+>>>>>>> c3c7f42 (docs: simplify project README)
