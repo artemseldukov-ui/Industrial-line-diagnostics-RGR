@@ -20,3 +20,10 @@ NUMERIC = [
 FEATURES = [GROUP, *NUMERIC]
 LEAKAGE = ["TWF", "HDF", "PWF", "OSF", "RNF"]
 
+def source_path():
+    path = DATASETS / "ai4i2020.csv"
+
+    if not path.is_file():
+        raise FileNotFoundError(f"Датасет не найден: {path}")
+
+    return path
