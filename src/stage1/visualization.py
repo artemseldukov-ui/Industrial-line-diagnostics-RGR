@@ -4,7 +4,7 @@ matplotlib.use("Agg")  # Работает в VS Code без окон Tkinter.
 import matplotlib.pyplot as plt
 import numpy as np
 
-from .config import FIGURES, NUMERIC, TARGET
+from ..config import FIGURES, NUMERIC, TARGET
 
 def save(fig, name):
     fig.savefig(FIGURES / name, dpi=160, bbox_inches="tight")

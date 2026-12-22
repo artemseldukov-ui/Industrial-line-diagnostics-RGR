@@ -1,5 +1,5 @@
 """Формирование текстового отчёта после расчётов и визуализации."""
-from .config import REPORTS
+from ..config import REPORTS
 
 
 def create_report(experiment, cv, features, groups):

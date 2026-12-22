@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 from sklearn.metrics import precision_recall_curve
 
-from .config import REPORTS
+from ..config import REPORTS
 
 FIGURES = REPORTS / "figures" / "stage02"
 

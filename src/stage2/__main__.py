@@ -6,7 +6,7 @@ from time import perf_counter
 import joblib
 import pandas as pd
 
-from .config import DATA, FEATURES, REPORTS, ROOT, SEED, TARGET
+from ..config import DATA, FEATURES, REPORTS, ROOT, SEED, TARGET
 from .classical_ml import N_SPLITS, train_models, evaluate
 from .classical_plots import build_figures
 from .classical_report import create_report

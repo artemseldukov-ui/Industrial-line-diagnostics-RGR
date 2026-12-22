@@ -3,7 +3,7 @@ from time import perf_counter
 import json
 import statistics
 
-from .config import REPORTS, TARGET
+from ..config import REPORTS, TARGET
 from .prepare_data import prepare
 from .eda import analyze
 

@@ -1,7 +1,7 @@
 """Разведочный анализ обучающей выборки без построения графиков."""
 import pandas as pd
 
-from .config import FEATURES, GROUP, NUMERIC, REPORTS, TARGET
+from ..config import FEATURES, GROUP, NUMERIC, REPORTS, TARGET
 
 
 def analyze(df):

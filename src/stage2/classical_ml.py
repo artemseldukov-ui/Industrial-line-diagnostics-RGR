@@ -13,8 +13,8 @@ from sklearn.metrics import (
 from sklearn.model_selection import GridSearchCV, TimeSeriesSplit, cross_val_score
 from sklearn.tree import DecisionTreeClassifier
 
-from .config import GROUP, SEED
-from .features import make_pipeline
+from ..config import GROUP, SEED
+from ..features import make_pipeline
 
 N_SPLITS = 5
 N_JOBS = 2

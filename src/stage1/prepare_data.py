@@ -7,7 +7,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import train_test_split
 
-from .config import DATA, DATASETS, FEATURES, GROUP, NUMERIC, TARGET, TEST_FRACTION, source_path
+from ..config import DATA, DATASETS, FEATURES, GROUP, NUMERIC, TARGET, TEST_FRACTION, source_path
 
 def read_raw():
     path = DATASETS / "ai4i2020.csv"
