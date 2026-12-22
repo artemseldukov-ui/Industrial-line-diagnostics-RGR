@@ -13,7 +13,8 @@
 ```powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m src.stage01
+python -m src.stage01
+python -m src.stage02
 ```
 
 Результаты подготовки и разведочного анализа сохраняются в папках `data/` и `reports/`.

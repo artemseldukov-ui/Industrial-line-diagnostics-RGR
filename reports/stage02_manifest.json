@@ -1,0 +1,33 @@
+{
+  "model": "Gradient Boosting",
+  "random_seed": 42,
+  "cv_splits": 5,
+  "cv_strategy": "TimeSeriesSplit",
+  "best_params": {
+    "model__max_depth": 3,
+    "model__n_estimators": 150
+  },
+  "cv_mean_ap": 0.7956065497246121,
+  "test_metrics": {
+    "average_precision": 0.8162947086488409,
+    "roc_auc": 0.9832699172321815,
+    "accuracy": 0.9935,
+    "balanced_accuracy": 0.8584644150681886,
+    "precision": 0.9333333333333333,
+    "recall": 0.717948717948718,
+    "f1": 0.8115942028985508,
+    "threshold": 0.5,
+    "tn": 1959,
+    "fp": 2,
+    "fn": 11,
+    "tp": 28
+  },
+  "baseline_test_ap": 0.0195,
+  "criterion_minimum_exclusive": 0.0195,
+  "criterion_met": true,
+  "training_seconds": 16.683695100000477,
+  "source_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "train_sha256": "e4fe8c33b96fc64192ae650c59cc2e2c462bf93d6cdaeba3fb7e86a4c4dd0a82",
+  "test_sha256": "c7281ec3e59a5ec21f9642ad484487771ad9c46662092e7a6584d2a67adfffb3",
+  "model_sha256": "c535bc382dc064c51f8a8593c41de0fed8fe0c6ccfbc7434d0072d16feba6788"
+}
