@@ -1,0 +1,4 @@
+architecture,hidden_sizes,dropout,parameters,best_val_ap,best_epoch,epochs_run
+MLP 32,[32],0.0,417,0.46295758597159414,1,13
+MLP 64-32,"[64, 32]",0.0,2881,0.6895970258864874,39,51
+MLP 64-32 Dropout,"[64, 32]",0.2,2881,0.6704700945868003,37,49
