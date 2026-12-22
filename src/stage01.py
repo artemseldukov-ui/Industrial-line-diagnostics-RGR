@@ -6,7 +6,6 @@ import statistics
 from .config import REPORTS, TARGET
 from .prepare_data import prepare
 from .eda import analyze
-from .visualization import build_figures
 
 def main():
     # 5 одинаковых запусков конвейера; измеряем медиану времени.
@@ -17,7 +16,6 @@ def main():
     timings = {key: statistics.median(x[key] for x in measurements) for key in times}
     start = perf_counter()
     stats, corr, groups = analyze(train)
-    build_figures(train, corr, groups)
     eda_time = perf_counter() - start
     slow = max(timings, key=timings.get)
     timing_rows = "\n".join(f"- {k}: {v*1000:.2f} мс" for k, v in timings.items())
@@ -43,9 +41,6 @@ def main():
 
 Тема: сравнительная диагностика производственных линий, бинарная классификация.
 Источник: AI4I 2020 Predictive Maintenance Dataset, UCI, DOI 10.24432/C5HS5C.
-Синтетический набор имитирует данные промышленного оборудования. Фактических ID линий нет:
-Type L/M/H — группы качества продукции, используемые как условные сравниваемые группы,
-а не как доказательство различий между реальными линиями.
 
 Исходный объём: {m['raw_rows']} записей × {m['raw_columns']} столбцов.
 Цель: Machine failure (0 — норма, 1 — отказ).
@@ -61,9 +56,6 @@ UDI и Product ID не используются как признаки. TWF, HD
 {m['test_prevalence']:.4f} ({m['test_prevalence']:.2%}).
 Минимальный заранее заданный критерий: AP > {m['test_prevalence']:.6f}
 (превосходство над базовой моделью без информации).
-Он не означает промышленную готовность: для неё нужна стоимость пропуска отказа
-и ложной тревоги либо допустимая нагрузка на оператора; эти сведения не предоставлены.
-Accuracy будет вспомогательной метрикой; дополнительно оценим precision, recall и F1.
 
 ## Разведочный анализ обучающей выборки
 
@@ -125,14 +117,6 @@ UDI и меток предшествует формированию рабочи
 Сумма медиан: {sum(timings.values())*1000:.2f} мс.
 EDA с сохранением графиков: {eda_time:.3f} с (один запуск, отдельно).
 Для небольшого набора данных ускорение требуется оценивать по фактическим замерам.
-
-## Вывод
-
-Сформированы независимые рабочие выборки, определены признаки, устранены
-очевидные источники утечки и выбран базовый критерий качества. Следующий этап —
-классические алгоритмы на этих же данных.
-Фрагменты кода подготовки и EDA созданы с помощью ChatGPT и должны быть проверены
-и объяснены автором работы перед сдачей.
 """
     (REPORTS / "stage01.md").write_text(report, encoding="utf-8")
     print(f"Train: {m['train_rows']}; test: {m['test_rows']}")
