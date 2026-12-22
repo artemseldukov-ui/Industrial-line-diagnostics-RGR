@@ -1,0 +1,9 @@
+FROM python:3.11-slim-bookworm
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 MPLBACKEND=Agg MPLCONFIGDIR=/tmp/matplotlib
+COPY requirements.txt requirements-neural.txt ./
+RUN python -m pip install --no-cache-dir -r requirements.txt \
+    && python -m pip install --no-cache-dir -r requirements-neural.txt \
+    && python -m pip check
+COPY src/ ./src/
+CMD ["python", "-m", "src.stage1"]

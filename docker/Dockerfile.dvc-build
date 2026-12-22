@@ -1,0 +1,8 @@
+FROM python:3.11-slim-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+    && rm -rf /var/lib/apt/lists/*
+ENV DVC_NO_ANALYTICS=true
+RUN python -m pip install --no-cache-dir dvc==3.59.1 pathspec==0.12.1 && python -m pip check
+RUN git config --system --add safe.directory /app
+WORKDIR /app
+ENTRYPOINT ["dvc"]

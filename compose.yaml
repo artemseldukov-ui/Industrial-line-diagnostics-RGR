@@ -1,0 +1,152 @@
+name: rgr
+
+x-airflow: &airflow
+  build:
+    context: .
+    dockerfile: docker/Dockerfile.airflow
+  image: rgr-airflow:1.0
+  user: "${AIRFLOW_UID:-50000}:0"
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__WEBSERVER__SECRET_KEY: rgr-local-demo-secret
+    AIRFLOW__CORE__FERNET_KEY: ""
+    AIRFLOW__CORE__PARALLELISM: "2"
+    AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG: "1"
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    PYTHONPATH: /app
+    PYTHONUNBUFFERED: "1"
+    AIRFLOW__WEBSERVER__SHOW_TRIGGER_FORM_IF_NO_PARAMS: "True"
+  volumes:
+    - ./data:/app/data:ro
+    - ./reports:/app/reports:ro
+    - ./artifacts:/app/artifacts
+    - airflow-logs:/opt/airflow/logs
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mlflow:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.mlflow
+    image: rgr-mlflow:1.0
+    command:
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - sqlite:////mlflow/mlflow.db
+      - --artifacts-destination
+      - /mlflow/artifacts
+      - --serve-artifacts
+    volumes:
+      - ./artifacts/mlflow:/mlflow
+    ports:
+      - "127.0.0.1:5001:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+  airflow-init:
+    <<: *airflow
+    environment:
+      <<: *airflow-env
+      _AIRFLOW_DB_MIGRATE: "true"
+      _AIRFLOW_WWW_USER_CREATE: "true"
+      _AIRFLOW_WWW_USER_USERNAME: airflow
+      _AIRFLOW_WWW_USER_PASSWORD: airflow
+    command: ["airflow", "version"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  airflow-scheduler:
+    <<: *airflow
+    command: scheduler
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+      mlflow:
+        condition: service_healthy
+
+  airflow-webserver:
+    <<: *airflow
+    command: webserver
+    ports:
+      - "127.0.0.1:8082:8080"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.app
+    image: rgr-api:1.0
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      API_URL: http://api:8000
+    volumes:
+      - ./data:/app/data:ro
+      - ./reports:/app/reports
+      - ./artifacts:/app/artifacts:ro
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  spark:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.spark
+    image: rgr-spark:1.0
+    mem_limit: 2g
+    cpus: 2
+    volumes:
+      - ./datasets:/app/datasets:ro
+      - ./reports:/app/reports
+      - ./artifacts:/app/artifacts
+
+  dvc:
+    profiles: ["tools"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dvc-build
+    image: rgr-dvc:1.0
+    volumes:
+      - ./:/app
+
+  research:
+    profiles: ["research"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.research
+    image: rgr-research:1.0
+    volumes:
+      - ./datasets:/app/datasets:ro
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./reports:/app/reports
+
+volumes:
+  airflow-db:
+  airflow-logs:

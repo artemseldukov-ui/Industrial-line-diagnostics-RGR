@@ -1,0 +1,51 @@
+{
+  "memory_limit_bytes": 2147483648,
+  "input_bytes": 2416375750,
+  "larger_than_memory": true,
+  "smoke_test": false,
+  "generation_seconds": 33.23558949900007,
+  "measurements": [
+    {
+      "files": 1,
+      "bytes": 33923200,
+      "records": 650000,
+      "seconds": 5.2104204040001605,
+      "mib_per_second": 6.209035367947539
+    },
+    {
+      "files": 18,
+      "bytes": 610617600,
+      "records": 11700000,
+      "seconds": 91.55062455500001,
+      "mib_per_second": 6.36074658251822
+    },
+    {
+      "files": 72,
+      "bytes": 2416375750,
+      "records": 46300000,
+      "seconds": 149.69957503100022,
+      "mib_per_second": 15.39373435819494
+    }
+  ],
+  "group_results": [
+    {
+      "Type": "M",
+      "records": 13876110,
+      "failures": 384290,
+      "mean_torque": 40.01725058391742
+    },
+    {
+      "Type": "L",
+      "records": 27780000,
+      "failures": 1088050,
+      "mean_torque": 39.99659999998881
+    },
+    {
+      "Type": "H",
+      "records": 4643890,
+      "failures": 97230,
+      "mean_torque": 39.83828514456436
+    }
+  ],
+  "spark_version": "3.5.5"
+}

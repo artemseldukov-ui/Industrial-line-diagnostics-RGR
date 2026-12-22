@@ -10,3 +10,6 @@ data/
 artifacts/
 models/
 logs/
+dvc_storage/
+versioned/
+*.tar

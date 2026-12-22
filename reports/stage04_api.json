@@ -1,0 +1,73 @@
+{
+  "version": "6866dfd5ceddbec9",
+  "health": {
+    "status": "ready",
+    "version": "6866dfd5ceddbec9",
+    "model": "Gradient Boosting"
+  },
+  "example_request": {
+    "product_type": "M",
+    "air_temperature_k": 300.8,
+    "process_temperature_k": 312.0,
+    "rotational_speed_rpm": 1443.0,
+    "torque_nm": 53.3,
+    "tool_wear_min": 151.0
+  },
+  "example_response": {
+    "failure_probability": 0.0015953287914056483,
+    "machine_failure": 0,
+    "diagnosis": "норма",
+    "model": "Gradient Boosting",
+    "version": "6866dfd5ceddbec9"
+  },
+  "valid_status": 200,
+  "invalid_status": 422,
+  "invalid_body": {
+    "detail": [
+      {
+        "type": "literal_error",
+        "loc": [
+          "body",
+          "product_type"
+        ],
+        "msg": "Input should be 'L', 'M' or 'H'",
+        "input": "X",
+        "ctx": {
+          "expected": "'L', 'M' or 'H'"
+        }
+      }
+    ]
+  },
+  "latencies_ms": [
+    8.36829999980182,
+    7.597499999974389,
+    6.584299999758514,
+    6.453200000123616,
+    20.200699999804783,
+    5.790299999716808,
+    6.211899999925663,
+    5.813600000237784,
+    6.713199999921926,
+    6.560200999956578,
+    6.03960000034931,
+    6.675500000255852,
+    5.854099999851314,
+    6.206999999903928,
+    5.866099999821017,
+    5.753999999797088,
+    6.466499999987718,
+    5.857200000264129,
+    5.926099999669532,
+    15.502400000059424,
+    6.7177999999330495,
+    6.524000000354135,
+    6.235400000150548,
+    5.6109010001819115,
+    5.851200000051904,
+    6.880200000068726,
+    6.009999999605498,
+    5.766299999777402,
+    5.650399999922229,
+    5.867200000011508
+  ]
+}
