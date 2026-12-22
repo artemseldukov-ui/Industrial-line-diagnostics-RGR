@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.vscode/
+.env
+datasets/*
+!datasets/README.md
+data/
+artifacts/
+models/
+logs/
