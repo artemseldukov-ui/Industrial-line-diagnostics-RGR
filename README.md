@@ -68,3 +68,8 @@ docker compose up -d --build
 ```bash
 docker compose down
 ```
+
+# Запуск на другом ПК
+
+docker image load -i ..\rgr-images.tar
+docker compose up -d --no-build --pull never
